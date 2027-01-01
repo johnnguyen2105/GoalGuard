@@ -1,0 +1,18 @@
+repos:
+  - repo: local
+    hooks:
+      - id: lint
+        name: Ruff
+        language: system
+        entry: uv run --locked ruff check .
+        pass_filenames: false
+      - id: format
+        name: Format
+        language: system
+        entry: uv run --locked ruff format --check .
+        pass_filenames: false
+      - id: types
+        name: Strict typing
+        language: system
+        entry: uv run --locked mypy --strict src
+        pass_filenames: false

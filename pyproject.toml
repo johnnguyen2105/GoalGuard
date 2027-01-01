@@ -1,0 +1,26 @@
+[project]
+name = "goalguard"
+version = "0.1.0"
+description = "Offline goal drift monitoring for agent proposals"
+requires-python = ">=3.11,<3.15"
+readme = "README.md"
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["ruff","mypy","pytest","pytest-cov","hypothesis","build","pre-commit","hatchling==1.27.0"]
+
+[tool.ruff]
+line-length = 96
+
+[tool.ruff.lint]
+select = ["E","F","I","B","UP","SIM","C4","RUF","W"]
+
+[tool.mypy]
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
