@@ -36,10 +36,30 @@ jobs:
           uv pip install --python "$RUNNER_TEMP/smoke/bin/python" dist/*.whl
           "$RUNNER_TEMP/smoke/bin/goalguard" demo
           "$RUNNER_TEMP/smoke/bin/goalguard" benchmark > report.json
-      - uses: actions/upload-artifact@v4
-        if: github.ref == 'refs/heads/main'
+
+  archive:
+    needs: checks
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
         with:
-          name: goalguard-${{ github.sha }}-py${{ matrix.python }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --python 3.12
+      - run: |
+          source .venv/bin/activate
+          pytest --cov=goalguard --cov-report=xml --cov-fail-under=85
+          python -m build --no-isolation
+          uv venv --python 3.12 "$RUNNER_TEMP/smoke"
+          uv pip install --python "$RUNNER_TEMP/smoke/bin/python" dist/*.whl
+          "$RUNNER_TEMP/smoke/bin/goalguard" benchmark > report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: goalguard-${{ github.sha }}-py3.12
           path: |
             dist/
             coverage.xml
