@@ -1,5 +1,5 @@
 # Integration gates
-1. Spec → locked package → CI → trusted session → lexical decisions → replay and CLI.
+1. Spec → locked package → trusted session → lexical decisions → replay and CLI → CI.
 2. Inspect false positives and recovery traces, expand fixtures.
 3. Calibrate rolling and change detectors on development families.
 4. Build isolated closed-loop simulator and independent completion rubric.
