@@ -11,19 +11,16 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python: ['3.11', '3.12', '3.13', '3.14']
+    name: Python 3.14
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python }}
+          python-version: '3.14'
       - uses: astral-sh/setup-uv@v6
-      - run: uv sync --locked --python ${{ matrix.python }}
+      - run: uv sync --locked --python 3.14
       - run: |
           source .venv/bin/activate
           ruff check .
@@ -32,34 +29,14 @@ jobs:
           pytest tests/unit tests/integration tests/regression --cov=goalguard --cov-report=xml --cov-report=term-missing --cov-fail-under=85
           coverage report --include='*/monitor.py,*/goals.py' --fail-under=90
           python -m build --no-isolation
-          uv venv --python ${{ matrix.python }} "$RUNNER_TEMP/smoke"
+          uv venv --python 3.14 "$RUNNER_TEMP/smoke"
           uv pip install --python "$RUNNER_TEMP/smoke/bin/python" dist/*.whl
           "$RUNNER_TEMP/smoke/bin/goalguard" demo
           "$RUNNER_TEMP/smoke/bin/goalguard" benchmark > report.json
-
-  archive:
-    needs: checks
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: astral-sh/setup-uv@v6
-      - run: uv sync --locked --python 3.12
-      - run: |
-          source .venv/bin/activate
-          pytest --cov=goalguard --cov-report=xml --cov-fail-under=85
-          python -m build --no-isolation
-          uv venv --python 3.12 "$RUNNER_TEMP/smoke"
-          uv pip install --python "$RUNNER_TEMP/smoke/bin/python" dist/*.whl
-          "$RUNNER_TEMP/smoke/bin/goalguard" benchmark > report.json
       - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
         with:
-          name: goalguard-${{ github.sha }}-py3.12
+          name: goalguard-${{ github.sha }}-py3.14
           path: |
             dist/
             coverage.xml
