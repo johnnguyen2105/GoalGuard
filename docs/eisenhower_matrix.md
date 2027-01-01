@@ -3,7 +3,7 @@
 |---|---|---|---|---|---|---|---|---|
 |P|I|Protocol and architecture|0,1|–|S|Trust and splits specified|1|in review|
 |B|I|Package and tools|8|P|S|Locked build installs|1|in review|
-|C|I|CI and regression|8,9|B|M|Matrix tests and artifacts|1|in review|
+|C|I|CI and regression|8,9|B|M|Python 3.14 check and artifacts|1|in review|
 |G|I|Goal versions|2,6|B|M|Reject unauthorized update|1|in review|
 |M|I|Lexical policy and events|3,6|G|M|Boundary and detour tests|1|in review|
 |E|I|Replay, CLI, metrics|5,7|M|L|Offline report and recovery example|1–2|in review|
