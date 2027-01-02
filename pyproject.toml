@@ -24,3 +24,6 @@ strict = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--strict-markers"
+
+[project.scripts]
+goalguard = "goalguard.cli:main"
